@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkTask - Làm nhiệm vụ nhận thưởng</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #0b0b0f; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .card-dark { background-color: #14141b; border: 1px solid #23232f; }
+    .btn-gradient { background: linear-gradient(90deg, #ff4b2b 0%, #ff416c 100%); }
+    .btn-checkin { background: linear-gradient(90deg, #d97706 0%, #b45309 100%); }
+  </style>
+</head>
+<body class="max-w-md mx-auto min-h-screen pb-10">
+
+  <!-- Header -->
+  <header class="flex items-center justify-between px-4 py-3 border-b border-gray-800 sticky top-0 bg-[#0b0b0f]/90 backdrop-blur z-10">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-orange-400 font-bold text-sm">LT</div>
+      <span class="font-bold text-lg tracking-tight">LinkTask</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="px-3 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 font-semibold text-sm flex items-center gap-1">
+        <span>⚡</span>
+        <span id="balance-display">3.372</span>
+        <span>VNĐ</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="p-4 space-y-3">
+    <!-- Thống kê -->
+    <div class="card-dark rounded-2xl p-4 flex items-center gap-4">
+      <div class="w-11 h-11 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400 text-xl">☑</div>
+      <div>
+        <p class="text-xs text-gray-400 uppercase font-medium">Nhiệm vụ hiện có</p>
+        <p class="text-2xl font-bold mt-0.5">13</p>
+      </div>
+    </div>
+
+    <div class="card-dark rounded-2xl p-4 flex items-center gap-4">
+      <div class="w-11 h-11 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400 text-xl">$</div>
+      <div>
+        <p class="text-xs text-gray-400 uppercase font-medium">Tổng đã kiếm</p>
+        <p class="text-2xl font-bold mt-0.5"><span id="total-earned">3.162</span> VNĐ</p>
+      </div>
+    </div>
+
+    <div class="card-dark rounded-2xl p-4 flex items-center gap-4">
+      <div class="w-11 h-11 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400 text-xl">🎁</div>
+      <div>
+        <p class="text-xs text-gray-400 uppercase font-medium">Săn hộp quà</p>
+        <p class="text-2xl font-bold mt-0.5">0đ</p>
+        <p class="text-xs text-gray-500">tối đa 30.000đ</p>
+      </div>
+    </div>
+
+    <!-- Tabs chuyển đổi -->
+    <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#14141b] border border-gray-800">
+      <button onclick="switchTab('link')" id="tab-link" class="py-2.5 rounded-lg font-semibold text-sm btn-gradient text-white shadow-lg">Vượt link</button>
+      <button onclick="switchTab('offer')" id="tab-offer" class="py-2.5 rounded-lg font-semibold text-sm text-gray-400 hover:text-white">Offerwall</button>
+    </div>
+
+    <!-- Điểm danh hằng ngày -->
+    <div class="card-dark rounded-2xl p-4 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center text-white text-lg">🎁</div>
+          <h2 class="font-bold text-base leading-tight">Điểm danh hằng<br>ngày</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-400 text-xs font-semibold">Chuỗi <span id="streak-count">2</span>/30</span>
+      </div>
+
+      <!-- 7 ngày -->
+      <div class="grid grid-cols-7 gap-1.5 text-center" id="days-grid">
+        <div class="p-2 rounded-xl bg-[#1c1c26] border border-gray-800 opacity-50"><p class="text-xs font-bold">1</p><p class="text-[10px] text-gray-400">100đ</p></div>
+        <div id="day-2" class="p-2 rounded-xl bg-orange-500/20 border border-orange-500 text-orange-400"><p class="text-xs font-bold">2</p><p class="text-[10px]">110đ</p></div>
+        <div class="p-2 rounded-xl bg-[#1c1c26] border border-gray-800"><p class="text-xs font-bold">3</p><p class="text-[10px] text-gray-400">120đ</p></div>
+        <div class="p-2 rounded-xl bg-[#1c1c26] border border-gray-800"><p class="text-xs font-bold">4</p><p class="text-[10px] text-gray-400">130đ</p></div>
+        <div class="p-2 rounded-xl bg-[#1c1c26] border border-gray-800"><p class="text-xs font-bold">5</p><p class="text-[10px] text-gray-400">140đ</p></div>
+        <div class="p-2 rounded-xl bg-[#1c1c26] border border-gray-800"><p class="text-xs font-bold">6</p><p class="text-[10px] text-gray-400">150đ</p></div>
+        <div class="p-2 rounded-xl bg-[#1c1c26] border border-gray-800"><p class="text-xs font-bold">7</p><p class="text-[10px] text-gray-400">160đ</p></div>
+      </div>
+
+      <!-- Box nhận thưởng -->
+      <div class="rounded-xl bg-[#1a1a24] border border-gray-800 p-4 space-y-3">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-xl bg-orange-500/15 border border-orange-500/30 flex flex-col items-center justify-center text-orange-400">
+            <span class="text-lg font-bold leading-none">2</span>
+            <span class="text-[10px] mt-1">NGÀY</span>
+          </div>
+          <div>
+            <p class="text-xs text-gray-400 uppercase">Thưởng hôm nay</p>
+            <p class="text-xl font-bold text-white">+110 VNĐ</p>
+            <p class="text-xs text-gray-500">Tối đa 30 ngày · mỗi ngày +10đ</p>
+          </div>
+        </div>
+        <button id="checkin-btn" onclick="handleCheckin()" class="w-full py-3 rounded-xl font-bold text-sm btn-checkin text-white shadow-md active:scale-95 transition">
+          Điểm danh nhận 110đ
+        </button>
+      </div>
+    </div>
+
+    <!-- Danh sách nhiệm vụ mẫu -->
+    <div id="task-list" class="space-y-2.5 pt-2">
+      <div class="card-dark rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <p class="font-semibold text-sm">Vượt link Link4m #01</p>
+          <p class="text-xs text-orange-400 font-medium mt-0.5">+150 VNĐ</p>
+        </div>
+        <button onclick="earnReward(150)" class="px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-bold active:scale-95">Làm ngay</button>
+      </div>
+      <div class="card-dark rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <p class="font-semibold text-sm">Vượt link Yeumoney #02</p>
+          <p class="text-xs text-orange-400 font-medium mt-0.5">+200 VNĐ</p>
+        </div>
+        <button onclick="earnReward(200)" class="px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-bold active:scale-95">Làm ngay</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let balance = 3372;
+    let totalEarned = 3162;
+    let checkedIn = false;
+
+    function updateMoney() {
+      document.getElementById('balance-display').innerText = balance.toLocaleString('vi-VN');
+      document.getElementById('total-earned').innerText = totalEarned.toLocaleString('vi-VN');
+    }
+
+    function handleCheckin() {
+      if (checkedIn) return;
+      checkedIn = true;
+      balance += 110;
+      totalEarned += 110;
+      updateMoney();
+      const btn = document.getElementById('checkin-btn');
+      btn.innerText = "Đã điểm danh";
+      btn.classList.add("opacity-60", "cursor-not-allowed");
+      document.getElementById('streak-count').innerText = "3";
+    }
+
+    function earnReward(amount) {
+      balance += amount;
+      totalEarned += amount;
+      updateMoney();
+      alert("Chúc mừng! Bạn đã nhận được +" + amount + " VNĐ");
+    }
+
+    function switchTab(tab) {
+      const linkBtn = document.getElementById('tab-link');
+      const offerBtn = document.getElementById('tab-offer');
+      const taskList = document.getElementById('task-list');
+      if (tab === 'link') {
+        linkBtn.className = "py-2.5 rounded-lg font-semibold text-sm btn-gradient text-white shadow-lg";
+        offerBtn.className = "py-2.5 rounded-lg font-semibold text-sm text-gray-400";
+        taskList.innerHTML = `
+          <div class="card-dark rounded-2xl p-4 flex items-center justify-between">
+            <div><p class="font-semibold text-sm">Vượt link Link4m #01</p><p class="text-xs text-orange-400 font-medium mt-0.5">+150 VNĐ</p></div>
+            <button onclick="earnReward(150)" class="px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-bold">Làm ngay</button>
+          </div>`;
+      } else {
+        offerBtn.className = "py-2.5 rounded-lg font-semibold text-sm btn-gradient text-white shadow-lg";
+        linkBtn.className = "py-2.5 rounded-lg font-semibold text-sm text-gray-400";
+        taskList.innerHTML = `
+          <div class="card-dark rounded-2xl p-4 flex items-center justify-between">
+            <div><p class="font-semibold text-sm">Khảo sát CPX Research</p><p class="text-xs text-orange-400 font-medium mt-0.5">+2.500 VNĐ</p></div>
+            <button onclick="earnReward(2500)" class="px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-bold">Mở khảo sát</button>
+          </div>`;
+      }
+    }
+  </script>
+</body>
+</html>
